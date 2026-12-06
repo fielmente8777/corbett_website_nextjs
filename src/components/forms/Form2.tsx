@@ -167,7 +167,7 @@ const Form2 = ({ gridView }: Props) => {
           )}
         </>
       ))}
-      <button type="submit" className="bg-p1  text-white text-lg py-3">
+      <button type="submit" disabled={isSubmitting} className="bg-p1  text-white text-lg py-3">
         {isSubmitting ? (
           "Submitting..."
         ) : (

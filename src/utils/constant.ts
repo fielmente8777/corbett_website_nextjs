@@ -7,12 +7,11 @@ export const contacts = {
   email: ["reservations@corbetthegrand.com", "info@corbettthegrand.com"],
   phone: [
     "+91 89589 88800",
-    //  "+91 98710 10068"
   ],
-  // Corbett The Grand WhatsApp Business number
-  whatsapp: "+1 711-745-9883",
+  // Single number for ALL calls & WhatsApp (Corbett The Grand)
+  whatsapp: "+91 89589 88800",
   WhatsAppCta:
-    "https://wa.me/17117459883?text=" + encodeURIComponent(embededtext),
+    "https://wa.me/918958988800?text=" + encodeURIComponent(embededtext),
   addresses: [
     {
       address:
@@ -23,6 +22,8 @@ export const contacts = {
     },
   ],
   contactInfos: {
+    // Department numbers - shown ONLY in the footer & contact page (client request).
+    // Every call / WhatsApp button elsewhere uses contact phone[0] / whatsapp above.
     individualStays: {
       phoneNumbers: ["+91-8958988800", "+91-8958988833"],
       emails: ["khushal@corbettthegrand.com", "ashwani@corbettthegrand.com"],

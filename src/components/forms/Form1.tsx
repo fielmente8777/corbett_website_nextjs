@@ -117,6 +117,7 @@ const Form1 = () => {
       ))}
       <button
         type="submit"
+        disabled={isSubmitting}
         className="bg-secondary rounded-lg text-white text-lg py-4"
       >
         {isSubmitting ? (

@@ -57,9 +57,16 @@ const BannerWithVideo: React.FC<BannerWithVideoProps> = ({
           }}
           speed={900}
           className="w-full h-full"
-          renderSlide={(src) => (
+          renderSlide={(src, index) => (
             <div className="relative w-full h-full">
-              <Image src={src} alt="" fill className="object-cover" />
+              <Image
+                src={src}
+                alt=""
+                fill
+                sizes="100vw"
+                priority={index === 0}
+                className="object-cover"
+              />
             </div>
           )}
         />

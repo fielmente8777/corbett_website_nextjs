@@ -39,12 +39,11 @@ export default function RootLayout({
     >
       <head>
         <Script
-          id="google-tag-manager"
-          strategy="afterInteractive"
-          async
+          id="google-gtag-js"
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-N9SG9JCZ0C"
         ></Script>
-        <Script id="google-tag-manager-script" strategy="afterInteractive">
+        <Script id="google-tag-manager-script" strategy="lazyOnload">
           {` window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -55,7 +54,7 @@ export default function RootLayout({
         {/* <!-- Google Tag Manager --> */}
         <Script
           id="google-tag-manager"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -88,7 +87,7 @@ export default function RootLayout({
           <Whatsapp whatsAppNumber={contacts.whatsapp} />
         </WebProvider>
         {/* <!-- Eazbot Script (Next.js) --> */}
-        <Script id="chatbot-config" strategy="afterInteractive">
+        <Script id="chatbot-config" strategy="lazyOnload">
           {`
           window.eazbotConfig = {
             ndid: "a012ef6d-452e-4512-a3f1-ceb87f356bba",
@@ -98,9 +97,9 @@ export default function RootLayout({
         </Script>
         <Script
           src="https://cb-script.dyq28lyxrazm2.amplifyapp.com/widget/lead-chatbot.js"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zbn7uj90gz");`}
         </Script>
       </body>

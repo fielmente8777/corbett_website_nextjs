@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDebounce } from "./useDebounce";
 import { contacts } from "@/utils/constant";
@@ -55,6 +55,9 @@ const useBookingForm = ({
   const [errors, setErrors] = useState<FormErrors>({});
   const [captchaKey, setCaptchaKey] = useState(0);
   const [captchaOpen, setCaptchaOpen] = useState(false);
+  // Synchronous lock: state updates are async, so a fast double click / double
+  // Enter could otherwise send the same lead twice before `isSubmitting` renders.
+  const submitLockRef = useRef(false);
   const router = useRouter();
 
   const debouncedEmail = useDebounce(formData.email, 500);
@@ -192,6 +195,8 @@ const useBookingForm = ({
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (submitLockRef.current || captchaOpen) return;
+
     if (!validateForm()) return;
 
     setErrors((prev) => ({ ...prev, captcha: undefined }));
@@ -200,14 +205,16 @@ const useBookingForm = ({
   };
 
   const closeCaptcha = () => {
-    if (isSubmitting) return;
+    if (submitLockRef.current) return;
     setCaptchaOpen(false);
     setErrors((prev) => ({ ...prev, captcha: undefined }));
   };
 
   // Step 2: user enters the code in the popup -> send the lead
   const submitLead = async (captchaToken: string, captchaAnswer: string) => {
-    if (isSubmitting || !captchaToken || captchaAnswer.length !== 5) return;
+    if (submitLockRef.current || !captchaToken || captchaAnswer.length !== 5) return;
+    submitLockRef.current = true;
+    let succeeded = false;
 
     setErrors((prev) => ({ ...prev, captcha: undefined }));
     setIsSubmitting(true);
@@ -243,6 +250,7 @@ const useBookingForm = ({
       );
 
       if (data.Status) {
+        succeeded = true;
         setCaptchaOpen(false);
         setSubmitSuccess(true);
         resetForm();
@@ -268,9 +276,19 @@ const useBookingForm = ({
         captcha: "Something went wrong. Please try again.",
       }));
     } finally {
-      setIsSubmitting(false);
-      // captcha token works only once, so load a fresh captcha
-      reloadCaptcha();
+      if (succeeded) {
+        // keep the form locked while the page redirects to /thank-you,
+        // then release it as a fallback in case no navigation happens
+        setTimeout(() => {
+          submitLockRef.current = false;
+          setIsSubmitting(false);
+        }, 5000);
+      } else {
+        submitLockRef.current = false;
+        setIsSubmitting(false);
+        // captcha token works only once, so load a fresh captcha
+        reloadCaptcha();
+      }
     }
   };
 

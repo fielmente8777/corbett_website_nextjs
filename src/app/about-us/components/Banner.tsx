@@ -39,6 +39,7 @@ const Banner: React.FC<AboutUsBannerProps> = ({
                 alt="view"
                 priority={true}
                 fill
+                sizes="20vw"
                 className="w-full h-full object-cover hover:scale-110 duration-1000 transition ease-linear"
               />
             </div>

@@ -18,6 +18,7 @@ const VideoBanner: React.FC<Props> = ({ video }) => {
           muted
           autoPlay
           loop
+          priority
         />
       </div>
     </Section>

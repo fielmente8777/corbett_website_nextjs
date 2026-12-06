@@ -29,6 +29,21 @@ const SEOVideo: React.FC<SEOVideoProps> = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  // Don't fetch any video bytes until the page has finished loading, so the
+  // video never competes with the LCP image / fonts / JS (no visual change:
+  // the poster is shown until then, exactly as before).
+  const [pageLoaded, setPageLoaded] = useState(false);
+
+  useEffect(() => {
+    if (document.readyState === "complete") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPageLoaded(true);
+      return;
+    }
+    const onLoad = () => setPageLoaded(true);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
 
   /* ---------------- Intersection Observer ---------------- */
   useEffect(() => {
@@ -48,7 +63,7 @@ const SEOVideo: React.FC<SEOVideoProps> = ({
   /* ---------------- Play / Pause + Unload ---------------- */
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !pageLoaded) return;
 
     const shouldPlay = pauseOnScroll ? isVisible : true;
 
@@ -65,7 +80,7 @@ const SEOVideo: React.FC<SEOVideoProps> = ({
         video.load();
       }
     }
-  }, [isVisible, pauseOnScroll, autoPlay, src]);
+  }, [isVisible, pauseOnScroll, autoPlay, src, pageLoaded]);
 
   return (
     <div ref={containerRef} className="w-full h-full">
