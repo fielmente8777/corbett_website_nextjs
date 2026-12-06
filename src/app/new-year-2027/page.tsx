@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { articles } from "../blog/articles";
 import { Fragment } from "react";
 import { FiCalendar, FiDownload, FiMapPin, FiPhone } from "react-icons/fi";
 import { contacts } from "@/utils/constant";
@@ -14,8 +16,9 @@ const whatsappMessage = "Hello! I’m interested in the New Year stay at Corbett
 const whatsappHref = `https://wa.me/${contacts.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`;
 
 export const metadata: Metadata = {
-  title: "New Year 2026–27 at Corbett The Grand | Guest Itinerary",
+  title: "New Year 2027 Package in Jim Corbett | Corbett The Grand",
   description: "Explore the three-day New Year programme in Ramnagar, from the Punjabi dhol welcome on 30 December to the gala on New Year’s Eve and breakfast on 1 January.",
+  alternates: { canonical: "https://corbettthegrand.com/new-year-2027" },
   openGraph: {
     title: "New Year at the Grand",
     description: "30 December 2026 – 1 January 2027 · Corbett The Grand, Ramnagar",
@@ -107,6 +110,12 @@ export default function NewYearPage() {
         </div>
       </section>
 
+      <section className={styles.container} aria-labelledby="guides-heading">
+        <h2 id="guides-heading" className="font-primary text-3xl">New Year guides</h2>
+        <ul className="my-6 mb-12 grid gap-4">
+          {articles.map(article => <li key={article.slug}><Link className="font-semibold text-secondary underline underline-offset-4" href={"/blog/" + article.slug}>{article.title}</Link></li>)}
+        </ul>
+      </section>
       <section className={styles.guestInfo} aria-labelledby="guest-info-title">
         <div className={styles.container}>
           <h2 id="guest-info-title">During your stay</h2>
