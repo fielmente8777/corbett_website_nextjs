@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { articles } from "../blog/articles";
 import { contactPageData } from "./components/pageData";
 import ContactInfo from "./components/ContactInfo";
 import ContactForm from "./components/ContactForm";
@@ -36,6 +38,10 @@ export default function ContactPage() {
       <Section defaultPadding={false}>
         <ContactMap mapUrl={contactPageData.travelInfo.mapUrl} />
       </Section>
+      <section className="max_width py-8">
+        <h2 className="font-primary text-3xl">Corporate event planning guides</h2>
+        <ul className="mt-4 grid gap-3">{articles.filter(article => article.category === "corporate").map(article => <li key={article.slug}><Link className="text-secondary underline" href={"/blog/" + article.slug}>{article.title}</Link></li>)}</ul>
+      </section>
     </main>
   );
 }

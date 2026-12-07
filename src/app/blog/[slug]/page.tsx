@@ -25,9 +25,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPage({ params }: Props) {
   const article = await getArticle(params);
+  const destinations = {
+    weddings: ["/weddings", "Weddings at Corbett The Grand", "Explore wedding venues and enquiry details"],
+    corporate: ["/contact", "Corporate events at Corbett The Grand", "Contact the corporate events team"],
+    "new-year": ["/new-year-2027", "New Year at Corbett The Grand", "View the full itinerary and enquire about a stay"],
+  };
+  const [href, label, cta] = destinations[article.category as keyof typeof destinations];
   return <main className="bg-background text-primary">
     <article className="mx-auto max-w-4xl px-6 py-12 md:py-20">
-      <Link className="text-secondary underline underline-offset-4" href="/new-year-2027">New Year at Corbett The Grand</Link>
+      <Link className="text-secondary underline underline-offset-4" href={href}>{label}</Link>
       <h1 className="font-primary my-6 text-4xl leading-tight md:text-5xl">{article.title}</h1>
       <p className="mb-8 text-lg leading-8">{article.intro}</p>
       <Image src={article.image} alt={article.alt} width={1200} height={600} sizes="(max-width: 880px) 94vw, 850px" className="aspect-[2/1] w-full object-cover" />
@@ -35,8 +41,8 @@ export default async function BlogPage({ params }: Props) {
         <h2 className="font-primary mb-3 text-2xl">{heading}</h2><p className="text-base leading-8">{body}</p>
       </section>)}
       <div className="mt-10 border-t border-secondary pt-6">
-        <Link className="font-semibold text-secondary underline" href="/new-year-2027">View the full itinerary and enquire about a stay</Link>
-        {articles.filter(other => other.slug !== article.slug).map(other => <p className="mt-4" key={other.slug}><Link className="text-secondary underline" href={"/blog/" + other.slug}>{other.title}</Link></p>)}
+        <Link className="font-semibold text-secondary underline" href={href}>{cta}</Link>
+        {articles.filter(other => other.category === article.category && other.slug !== article.slug).map(other => <p className="mt-4" key={other.slug}><Link className="text-secondary underline" href={"/blog/" + other.slug}>{other.title}</Link></p>)}
       </div>
     </article>
   </main>;

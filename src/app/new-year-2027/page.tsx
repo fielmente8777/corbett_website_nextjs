@@ -113,7 +113,7 @@ export default function NewYearPage() {
       <section className={styles.container} aria-labelledby="guides-heading">
         <h2 id="guides-heading" className="font-primary text-3xl">New Year guides</h2>
         <ul className="my-6 mb-12 grid gap-4">
-          {articles.map(article => <li key={article.slug}><Link className="font-semibold text-secondary underline underline-offset-4" href={"/blog/" + article.slug}>{article.title}</Link></li>)}
+          {articles.filter(article => article.category === "new-year").map(article => <li key={article.slug}><Link className="font-semibold text-secondary underline underline-offset-4" href={"/blog/" + article.slug}>{article.title}</Link></li>)}
         </ul>
       </section>
       <section className={styles.guestInfo} aria-labelledby="guest-info-title">
