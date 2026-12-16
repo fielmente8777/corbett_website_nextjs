@@ -236,20 +236,20 @@ const useBookingForm = ({
         {
           captchaToken,
           captchaAnswer,
-          Domain: contacts.formDomain,
-          Name: formData.name,
+          domain: contacts.formDomain,
+          name: formData.name,
           email: formData.email,
-          Contact: formData.countryCode + formData.phone,
-          check_in: formData.checkIn,
-          check_out: formData.checkOut,
-          Description: description,
-          created_from: "webform",
-          source_url: window.location.href,
+          phone: formData.countryCode + formData.phone,
+          checkIn: formData.checkIn,
+          checkOut: formData.checkOut,
+          message: description,
+          source: "webform",
+          sourceUrl: window.location.href,
           // hId: contact.formHid ? contact.formHid : formHid,
         }
       );
 
-      if (data.Status) {
+      if (data.success) {
         succeeded = true;
         setCaptchaOpen(false);
         setSubmitSuccess(true);
