@@ -4,7 +4,10 @@ import Link from "next/link";
 import { articles } from "../blog/articles";
 import { Fragment } from "react";
 import { FiCalendar, FiDownload, FiMapPin, FiPhone } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { contacts } from "@/utils/constant";
+import { NEW_YEAR_WHATSAPP_TEXT } from "@/utils/season";
+import NewYearForm from "@/components/newYear/NewYearForm";
 import { programme } from "./programme";
 import styles from "./new-year.module.css";
 
@@ -12,8 +15,7 @@ const heroImage = "/gallery/Property/IMG-20241212-WA0023.jpg";
 const pdfPath = "/itineraries/new-year-2026-27.pdf";
 const phone = contacts.phone[0];
 const callHref = `tel:${phone.replace(/\s/g, "")}`;
-const whatsappMessage = "Hello! I’m interested in the New Year stay at Corbett The Grand from 30 December 2026 to 1 January 2027. Could you share availability and rates?";
-const whatsappHref = `https://wa.me/${contacts.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`;
+const whatsappHref = `https://wa.me/${contacts.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(NEW_YEAR_WHATSAPP_TEXT)}`;
 
 export const metadata: Metadata = {
   title: "New Year 2027 Package in Jim Corbett | Corbett The Grand",
@@ -43,13 +45,17 @@ export default function NewYearPage() {
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <p className={styles.location}><FiMapPin aria-hidden="true" /> Ramnagar, Uttarakhand</p>
-            <h1 id="new-year-title">New Year<br />at the Grand</h1>
+            <h1 id="new-year-title">New Year 2027<br />in Jim Corbett</h1>
             <p className={styles.heroDates}><FiCalendar aria-hidden="true" /><span><time dateTime="2026-12-30">30 December 2026</time> – <time dateTime="2027-01-01">1 January 2027</time></span></p>
-            <p className={styles.intro}>Join us for Kumaoni dance, a family carnival and a New Year’s Eve gala on C-Block Lawn.</p>
+            <p className={styles.intro}>A New Year’s Eve party with a live band, DJ, gala buffet dinner and midnight cake cutting, plus Kumaoni dance and a children’s carnival at Corbett The Grand, Ramnagar.</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#itinerary">View the itinerary</a>
+              <a className={styles.primary} href={whatsappHref} target="_blank" rel="noopener noreferrer"><FaWhatsapp aria-hidden="true" /> Get rates on WhatsApp</a>
               <a className={styles.outline} href={callHref}><FiPhone aria-hidden="true" /> Call reservations</a>
             </div>
+            <a className={styles.programmeLink} href="#itinerary">See the full programme</a>
+          </div>
+          <div id="enquire" className={styles.heroForm}>
+            <NewYearForm />
           </div>
         </div>
       </section>

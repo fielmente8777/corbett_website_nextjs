@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDebounce } from "./useDebounce";
 import { contacts } from "@/utils/constant";
+import { trackLeadSuccess } from "@/utils/trackLead";
 
 interface BookingFormData {
   name: string;
@@ -12,6 +13,7 @@ interface BookingFormData {
   checkIn?: string;
   checkOut?: string;
   message?: string;
+  guests?: string;
 }
 
 interface FormErrors {
@@ -28,6 +30,14 @@ interface UseBookingFormProps {
   includeCheckIn?: boolean;
   includeCheckOut?: boolean;
   includeMessage?: boolean;
+  /** ask for the number of guests */
+  includeGuests?: boolean;
+  /** starting values, e.g. fixed stay dates */
+  defaults?: Partial<BookingFormData>;
+  /** name sent with the Google Tag Manager form event */
+  formName?: string;
+  /** added in front of the message the team receives */
+  messagePrefix?: string;
   formHid?: string;
   onSubmitSuccess?: () => void;
 }
@@ -46,12 +56,18 @@ const useBookingForm = ({
   includeCheckIn,
   includeCheckOut,
   includeMessage,
-  formHid,
+  includeGuests,
+  defaults,
+  formName = "enquiry",
+  messagePrefix,
   onSubmitSuccess,
 }: UseBookingFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [formData, setFormData] = useState<BookingFormData>(initialFormData);
+  const [formData, setFormData] = useState<BookingFormData>({
+    ...initialFormData,
+    ...defaults,
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [captchaKey, setCaptchaKey] = useState(0);
   const [captchaOpen, setCaptchaOpen] = useState(false);
@@ -79,7 +95,7 @@ const useBookingForm = ({
         ...prev,
         email: "Invalid email format",
       }));
-    } else if (debouncedEmail && validateEmail(debouncedEmail)) {
+    } else {
       setErrors((prev) => ({
         ...prev,
         email: undefined,
@@ -131,7 +147,8 @@ const useBookingForm = ({
       isValid = false;
     }
 
-    if (!validateEmail(formData.email)) {
+    // email is optional: the lead API saves and alerts on name + phone
+    if (formData.email.trim() && !validateEmail(formData.email.trim())) {
       newErrors.email = "Invalid email format";
       isValid = false;
     }
@@ -184,7 +201,7 @@ const useBookingForm = ({
 
   // reset form
   const resetForm = () => {
-    setFormData(initialFormData);
+    setFormData({ ...initialFormData, ...defaults });
     setErrors({});
   };
 
@@ -220,6 +237,10 @@ const useBookingForm = ({
     setIsSubmitting(true);
     try {
       const descriptionPart = [];
+      if (messagePrefix) descriptionPart.push(messagePrefix);
+      if (includeGuests && formData.guests) {
+        descriptionPart.push(`Guests: ${formData.guests}`);
+      }
       if (includeCheckIn) {
         descriptionPart.push(`Check-in: ${formData.checkIn}`);
       }
@@ -238,10 +259,11 @@ const useBookingForm = ({
           captchaAnswer,
           domain: contacts.formDomain,
           name: formData.name,
-          email: formData.email,
+          email: formData.email.trim(),
           phone: formData.countryCode + formData.phone,
           checkIn: formData.checkIn,
           checkOut: formData.checkOut,
+          guests: formData.guests,
           message: description,
           source: "webform",
           sourceUrl: window.location.href,
@@ -251,6 +273,7 @@ const useBookingForm = ({
 
       if (data.success) {
         succeeded = true;
+        trackLeadSuccess(formName);
         setCaptchaOpen(false);
         setSubmitSuccess(true);
         resetForm();

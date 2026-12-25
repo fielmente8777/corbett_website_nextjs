@@ -9,6 +9,8 @@ import Script from "next/script";
 import Call from "@/components/ContactButton/Call";
 import Whatsapp from "@/components/ContactButton/WhatsApp";
 import { contacts } from "@/utils/constant";
+import { isNewYearSeason } from "@/utils/season";
+import NewYearBar from "@/components/newYear/NewYearBar";
 
 const aboreto = Aboreto({
   variable: "--font-aboreto",
@@ -25,6 +27,9 @@ export const metadata: Metadata = {
   title: "Corbett The Grand",
   description: "Corbett The Grand",
 };
+
+// re-check every hour so the New Year content comes off by itself after 1 January 2027
+export const revalidate = 3600;
 
 export default function RootLayout({
   children,
@@ -54,7 +59,8 @@ export default function RootLayout({
         {/* <!-- Google Tag Manager --> */}
         <Script
           id="google-tag-manager"
-          strategy="lazyOnload"
+          // was lazyOnload: on slow phones people tapped Call/WhatsApp before tracking had loaded
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -79,12 +85,13 @@ export default function RootLayout({
         </noscript>
         {/* <!-- End Google Tag Manager (noscript) - - >  */}
         <WebProvider>
+          {isNewYearSeason() && <NewYearBar />}
           <NavBar />
           {children}
 
           <Footer />
           <Call callNumber={contacts.phone[0]} />
-          <Whatsapp whatsAppNumber={contacts.whatsapp} />
+          <Whatsapp />
         </WebProvider>
         {/* <!-- Eazbot Script (Next.js) --> */}
         <Script id="chatbot-config" strategy="lazyOnload">

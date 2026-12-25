@@ -6,6 +6,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { getDateInputLimits } from "@/hooks/getDateInputLimits";
 import { useState } from "react";
 import { countries } from "@/utils/countryCode";
+import { toLocalDateString } from "@/utils/localDate";
 
 interface Props {
   gridView?: boolean;
@@ -41,11 +42,11 @@ const Form2 = ({ gridView }: Props) => {
     setEndDate(end);
 
     if (start) {
-      setFieldValue("checkIn", start.toISOString().split("T")[0]);
+      setFieldValue("checkIn", toLocalDateString(start));
     }
 
     if (end) {
-      setFieldValue("checkOut", end.toISOString().split("T")[0]);
+      setFieldValue("checkOut", toLocalDateString(end));
     }
   };
 

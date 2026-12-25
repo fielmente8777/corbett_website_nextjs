@@ -38,7 +38,7 @@ export const roomsPageData = {
         { name: "Mini Bar", icon: <MiniBar /> },
         { name: "Electronic Safe", icon: <ElectronicSafe /> },
       ],
-      cta: { label: "Book Now", href: contacts.WhatsAppCta },
+      cta: { label: "BOOK NOW", href: contacts.WhatsAppCta },
     },
     {
       images: [
@@ -74,7 +74,7 @@ export const roomsPageData = {
         { name: "Mini Bar", icon: <MiniBar /> },
         { name: "Electronic Safe", icon: <ElectronicSafe /> },
       ],
-      cta: { label: "Book Now", href: contacts.WhatsAppCta },
+      cta: { label: "BOOK NOW", href: contacts.WhatsAppCta },
     },
     {
       images: [
@@ -103,7 +103,7 @@ export const roomsPageData = {
         { name: "Mini Bar", icon: <MiniBar /> },
         { name: "Electronic Safe", icon: <ElectronicSafe /> },
       ],
-      cta: { label: "Book Now", href: contacts.WhatsAppCta },
+      cta: { label: "BOOK NOW", href: contacts.WhatsAppCta },
     },
     {
       images: [
@@ -127,7 +127,7 @@ export const roomsPageData = {
         { name: "Mini Bar", icon: <MiniBar /> },
         // { name: "Electronic Safe", icon: <ElectronicSafe /> },
       ],
-      cta: { label: "Book Now", href: contacts.WhatsAppCta },
+      cta: { label: "BOOK NOW", href: contacts.WhatsAppCta },
     },
   ],
 };

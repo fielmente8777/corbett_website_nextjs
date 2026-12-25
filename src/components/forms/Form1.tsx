@@ -18,6 +18,7 @@ const Form1 = () => {
     submitLead,
   } = useBookingForm({
     includeMessage: true,
+    formName: "contact",
     onSubmitSuccess: () => {},
   });
   const formFields = [
@@ -30,14 +31,14 @@ const Form1 = () => {
     },
     {
       name: "phone",
-      label: "Mobile Number",
+      label: "Mobile Number*",
       type: "tel",
       value: formData.phone,
       onChange: handleChange,
     },
     {
       name: "email",
-      label: "Email ID",
+      label: "Email ID (optional)",
       type: "email",
       value: formData.email,
       onChange: handleChange,

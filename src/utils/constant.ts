@@ -1,3 +1,5 @@
+import { isNewYearSeason, NEW_YEAR_WHATSAPP_TEXT } from "./season";
+
 const embededtext = `Hello 
 I’m planning a family vacation at Corbett The Grand.  
 Kindly share details on room options, amenities, and availability for my travel dates.  
@@ -11,7 +13,9 @@ export const contacts = {
   // Single number for ALL calls & WhatsApp (Corbett The Grand)
   whatsapp: "+91 89589 88800",
   WhatsAppCta:
-    "https://wa.me/918958988800?text=" + encodeURIComponent(embededtext),
+    "https://wa.me/918958988800?text=" +
+    // New Year message until 1 January 2027, then the usual one
+    encodeURIComponent(isNewYearSeason() ? NEW_YEAR_WHATSAPP_TEXT : embededtext),
   addresses: [
     {
       address:

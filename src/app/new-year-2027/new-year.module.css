@@ -42,9 +42,25 @@
   background: linear-gradient(90deg, rgb(16 27 23 / 91%) 0%, rgb(22 35 29 / 73%) 34%, rgb(24 37 31 / 20%) 70%, rgb(24 37 31 / 4%) 100%);
 }
 
-.heroCopy {
-  max-width: 690px;
-  padding-block: clamp(55px, 5.2vw, 78px);
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 410px);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  padding-block: clamp(40px, 4vw, 60px);
+}
+
+.heroCopy { max-width: 690px; }
+.heroForm { scroll-margin-top: 16px; }
+
+.programmeLink {
+  display: inline-block;
+  margin-top: 18px;
+  padding-block: 6px;
+  color: white;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 .location, .heroDates, .actions, .primary, .outline, .pdfLink, .directions {
@@ -70,7 +86,7 @@
 
 .hero h1 {
   margin-block: 17px 19px;
-  font-size: clamp(3.2rem, 5.9vw, 5.6rem);
+  font-size: clamp(2.7rem, 4.7vw, 4.4rem);
   line-height: .99;
   letter-spacing: -.035em;
 }
@@ -263,6 +279,11 @@
 .directions { margin-top: 14px; gap: 7px; }
 .directions svg { flex: none; }
 
+@media (max-width: 900px) {
+  .heroInner { grid-template-columns: 1fr; gap: 28px; }
+  .heroForm > form { max-width: none; }
+}
+
 @media (max-width: 800px) {
   .dayControl:checked + .dayTab + .dayPanel { grid-template-columns: minmax(180px, .72fr) minmax(0, 1.3fr); gap: 23px; }
   .event { grid-template-columns: 92px minmax(0, 1fr); column-gap: 11px; }
@@ -274,14 +295,14 @@
 @media (max-width: 700px) {
   .container, .heroInner { width: calc(100% - 40px); }
   .hero { min-height: 0; }
-  .heroCopy { padding-block: 52px 48px; }
-  .hero h1 { font-size: clamp(2.9rem, 11.8vw, 4.8rem); }
+  .heroInner { padding-block: 34px 38px; }
+  .hero h1 { font-size: clamp(2.2rem, 10.2vw, 4rem); }
   .heroImage { object-position: 58% center; }
   .heroShade { background: linear-gradient(90deg, rgb(18 31 25 / 85%), rgb(18 31 25 / 56%) 68%, rgb(18 31 25 / 35%)); }
   .actions { gap: 9px; }
   .primary, .outline { padding-inline: 14px; }
   .dayControl:checked + .dayTab + .dayPanel { grid-template-columns: 1fr; gap: 19px; }
-  .dayCard, .dayPanel:last-child .dayCard { min-height: 150px; max-height: 235px; aspect-ratio: 2.5; }
+  .dayCard, .dayPanel:last-child .dayCard { width: 100%; min-height: 150px; max-height: 235px; aspect-ratio: 2.5; }
   .dayTab { flex-direction: column; align-items: center; gap: 0; padding-block: 10px; }
   .dayTab span { font-size: .875rem; }
   .event { grid-template-columns: minmax(83px, 23%) minmax(0, 1fr); column-gap: 10px; }
@@ -292,7 +313,6 @@
 
 @media (max-width: 385px) {
   .heroInner, .container { width: calc(100% - 32px); }
-  .heroCopy { padding-block: 38px; }
   .actions { gap: 8px; }
   .primary, .outline { padding-inline: 11px; font-size: .88rem; }
   .heroDates { align-items: flex-start; gap: 7px; font-size: .96rem; }
