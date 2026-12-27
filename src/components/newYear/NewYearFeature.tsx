@@ -7,8 +7,8 @@ import { NEW_YEAR_STAY } from "@/utils/season";
 const highlights = [
   "Live band, dance shows and DJ on 31 December",
   "Gala buffet dinner and midnight cake cutting",
-  "Children’s carnival with games and competitions",
-  "Kumaoni dance performance and high tea on the lawn",
+  "The Grand Carnival for all ages: games and caricature artists",
+  "Live singing, DJ and buffet dinner on 30 December",
 ];
 
 const NewYearFeature = () => (
