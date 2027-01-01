@@ -83,6 +83,14 @@ export const webSiteFooterData: WebSiteFooterData = {
           href: "/weddings",
         },
         {
+          label: "Corporate Offsites",
+          href: "/corporate-offsites",
+        },
+        {
+          label: "Winter Stays",
+          href: "/winter-stays",
+        },
+        {
           label: "Gallery",
           href: "/gallery",
         },

@@ -14,6 +14,14 @@ export const navData = {
       href: "/weddings",
     },
     {
+      label: "Corporate",
+      href: "/corporate-offsites",
+    },
+    {
+      label: "Winter Stays",
+      href: "/winter-stays",
+    },
+    {
       label: "Gallery",
       href: "/gallery",
     },

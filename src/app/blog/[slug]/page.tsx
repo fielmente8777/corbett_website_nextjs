@@ -27,7 +27,7 @@ export default async function BlogPage({ params }: Props) {
   const article = await getArticle(params);
   const destinations = {
     weddings: ["/weddings", "Weddings at Corbett The Grand", "Explore wedding venues and enquiry details"],
-    corporate: ["/contact", "Corporate events at Corbett The Grand", "Contact the corporate events team"],
+    corporate: ["/corporate-offsites", "Corporate offsites at Corbett The Grand", "See venues and request a corporate proposal"],
     "new-year": ["/accommodation", "Stay at Corbett The Grand", "See rooms and cottages and enquire about your dates"],
   };
   const [href, label, cta] = destinations[article.category as keyof typeof destinations];

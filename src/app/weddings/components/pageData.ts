@@ -126,6 +126,16 @@ export const weddingPageData = {
         answer:
           "Exclusive buyouts can be arranged based on availability and event requirements.",
       },
+      {
+        question: "Is winter a good season for a wedding at Corbett The Grand?",
+        answer:
+          "Yes. The cool months are peak wedding season, with pleasant days for lawn functions and crisp evenings for the pheras and reception. Indoor banquet halls are there for every function too. Popular dates book early, so share yours with our wedding team.",
+      },
+      {
+        question: "How do I get a wedding proposal?",
+        answer:
+          "Fill in the enquiry form on this page with your preferred month and guest count, or call us. Our wedding team will share venue options, rooms and a customised proposal.",
+      },
     ],
   },
 };
