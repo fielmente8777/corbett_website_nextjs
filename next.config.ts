@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["react-icons", "swiper", "react-datepicker"],
   },
 
+  // The New Year 2027 page is retired; send old links and ads to the home page
+  async redirects() {
+    return [
+      { source: "/new-year-2027", destination: "/", permanent: false },
+      { source: "/new-year-2027/:path*", destination: "/", permanent: false },
+      { source: "/itineraries/new-year-2026-27.pdf", destination: "/", permanent: false },
+    ];
+  },
+
   async headers() {
     return [
       {

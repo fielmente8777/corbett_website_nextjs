@@ -1,5 +1,3 @@
-import { isNewYearSeason } from "@/utils/season";
-
 export const navData = {
   logo: "/logo.png",
   links: [
@@ -7,7 +5,6 @@ export const navData = {
       label: "Home",
       href: "/",
     },
-    ...(isNewYearSeason() ? [{ label: "New Year 2027", href: "/new-year-2027" }] : []),
     {
       label: "Rooms & Cottages",
       href: "/accommodation",

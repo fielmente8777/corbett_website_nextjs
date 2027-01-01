@@ -9,8 +9,6 @@ import Script from "next/script";
 import Call from "@/components/ContactButton/Call";
 import Whatsapp from "@/components/ContactButton/WhatsApp";
 import { contacts } from "@/utils/constant";
-import { isNewYearSeason } from "@/utils/season";
-import NewYearBar from "@/components/newYear/NewYearBar";
 
 const aboreto = Aboreto({
   variable: "--font-aboreto",
@@ -27,9 +25,6 @@ export const metadata: Metadata = {
   title: "Corbett The Grand",
   description: "Corbett The Grand",
 };
-
-// re-check every hour so the New Year content comes off by itself after 1 January 2027
-export const revalidate = 3600;
 
 export default function RootLayout({
   children,
@@ -85,7 +80,6 @@ export default function RootLayout({
         </noscript>
         {/* <!-- End Google Tag Manager (noscript) - - >  */}
         <WebProvider>
-          {isNewYearSeason() && <NewYearBar />}
           <NavBar />
           {children}
 
